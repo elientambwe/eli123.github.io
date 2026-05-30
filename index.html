@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athlete Injury Prevention Portal</title>
+    <style>
+        /* --- Reset & Global Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-black: #0a0a0a;
+            --card-black: #141414;
+            --accent-green: #9dfc33; /* Vibrant lime green matching the sketch */
+            --text-light: #ffffff;
+            --text-gray: #aaaaaa;
+            --border-color: #2c2c2c;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- Navigation Bar --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-green);
+        }
+
+        /* --- Main Content Layout --- */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            gap: 60px;
+        }
+
+        /* --- Left Side: Info --- */
+        .info-section {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .info-section h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .info-section h1 span {
+            color: var(--accent-green);
+        }
+
+        .info-section p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--accent-green);
+            border: 2px solid var(--accent-green);
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-green);
+            color: var(--bg-black);
+            box-shadow: 0 0 20px rgba(157, 252, 51, 0.4);
+        }
+
+        /* --- Right Side: Phone Mockup (UI from Sketch) --- */
+        .phone-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            width: 360px;
+            height: 720px;
+            background-color: #000000;
+            border: 12px solid #222222;
+            border-radius: 45px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(157, 252, 51, 0.1);
+            position: relative;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Phone Camera Speaker Detail */
+        .phone-mockup::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: #333;
+            border-radius: 2px;
+        }
+
+        /* App Header Decor (Moon & Stars) */
+        .app-header {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .icon-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .moon {
+            font-size: 2.2rem;
+            color: var(--accent-green);
+            display: block;
+            filter: drop-shadow(0 0 8px rgba(157, 252, 51, 0.5));
+        }
+
+        .star {
+            position: absolute;
+            color: var(--accent-green);
+            font-size: 0.6rem;
+        }
+        .star-1 { top: -2px; right: -12px; }
+        .star-2 { bottom: 8px; right: -18px; }
+        .star-3 { bottom: 2px; left: -14px; }
+
+        /* Typography from Sketch */
+        .app-title {
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: var(--text-light);
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .underline-decor {
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-green);
+            margin: 0 auto 30px auto;
+            border-radius: 2px;
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+
+        /* Checklist Section */
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: auto;
+            padding-top: 10px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 16px 0;
+            border-bottom: 1px solid #1a1a1a;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Hide Default Checkbox */
+        .check-item input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        /* Custom Checkbox Design */
+        .checkmark {
+            height: 28px;
+            width: 28px;
+            border: 2px solid #444;
+            border-radius: 4px;
+            margin-right: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .check-item:hover .checkmark {
+            border-color: var(--accent-green);
+        }
+
+        /* Checked Status Styles */
+        .check-item input:checked ~ .checkmark {
+            background-color: transparent;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 10px rgba(157, 252, 51, 0.2);
+        }
+
+        /* Checkmark icon inside box */
+        .checkmark::after {
+            content: "";
+            width: 6px;
+            height: 12px;
+            border: solid var(--accent-green);
+            border-width: 0 2.5px 2.5px 0;
+            transform: rotate(45deg) scale(0);
+            transition: transform 0.2s ease;
+            margin-bottom: 2px;
+        }
+
+        .check-item input:checked ~ .checkmark::after {
+            transform: rotate(45deg) scale(1);
+        }
+
+        .item-text {
+            font-size: 1.15rem;
+            color: #dddddd;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .check-item input:checked ~ .item-text {
+            color: var(--accent-green);
+            text-decoration: line-through;
+            text-decoration-color: rgba(157, 252, 51, 0.4);
+        }
+
+        /* Action Button */
+        .app-btn {
+            width: 100%;
+            background-color: var(--accent-green);
+            color: var(--bg-black);
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 15px rgba(157, 252, 51, 0.2);
+        }
+
+        .app-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(157, 252, 51, 0.4);
+        }
+
+        .app-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-black);
+            margin-top: auto;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin: 4px 0;
+        }
+
+        footer .designer {
+            color: var(--accent-green);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            main {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+                padding: 40px 20px;
+            }
+            .info-section {
+                max-width: 100%;
+            }
+            .underline-decor {
+                margin: 0 auto 30px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Shield<span>Lab</span></div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Routines</a></li>
+                <li><a href="#">Education</a></li>
+                <li><a href="#">Analytics</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="info-section">
+            <h1>Smart <span>Injury Prevention</span> for Elite Athletes</h1>
+            <p>Accelerate muscle repair, minimize down-time, and track your essential physiological protocols straight from your daily dashboard interface.</p>
+            <a href="#" class="cta-btn">Explore Design Portfolio</a>
+        </div>
+
+        <div class="phone-container">
+            <div class="phone-mockup">
+                
+                <div class="app-header">
+                    <div class="icon-container">
+                        <span class="moon">☾</span>
+                        <span class="star star-1">★</span>
+                        <span class="star star-2">★</span>
+                        <span class="star star-3">★</span>
+                    </div>
+                    <h2 class="app-title">Post-Practice<br>Night Recovery</h2>
+                    <div class="underline-decor"></div>
+                </div>
+
+                <div class="checklist">
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        <span class="item-text">Foam Rolling</span>
+                    </label>
+
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        <span class="item-text">Stretching</span>
+                    </label>
+
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        <span class="item-text">Mobility</span>
+                    </label>
+                </div>
+
+                <button class="app-btn" onclick="alert('Recovery Logged Successfully!')">
+                    Complete Recovery &rarr;
+                </button>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Made by <span class="designer">Elie Ntambwe</span></p>
+        <p>Created for Design E-Portfolio</p>
+    </footer>
+
+</body>
+</html>
